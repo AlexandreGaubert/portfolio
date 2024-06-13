@@ -1,21 +1,23 @@
 import React, { useCallback, useEffect } from 'react';
 
-export default function useClickOutside(ref: React.MutableRefObject<any>, onClickOutside: (e: MouseEvent) => void) {
+export default function useClickOutside(
+  ref: React.MutableRefObject<any>,
+  onClickOutside: (e: MouseEvent) => void
+) {
+  const handleClick = useCallback(
+    (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target)) onClickOutside(e);
+    },
+    [ref, onClickOutside]
+  );
 
-    const handleClick = useCallback((e: MouseEvent) => {
+  useEffect(() => {
+    document.addEventListener('click', handleClick);
 
-        if (!ref.current?.contains(e.target))
-            onClickOutside(e);
+    return () => {
+      document.removeEventListener('click', handleClick);
+    };
+  }, [ref, onClickOutside, handleClick]);
 
-    }, [ref, onClickOutside]);
-
-    useEffect(() => {
-        document.addEventListener('click', handleClick);
-
-        return () => {
-            document.removeEventListener('click', handleClick);
-        }
-    }, [ref, onClickOutside, handleClick])
-
-    return [ref];
+  return [ref];
 }
