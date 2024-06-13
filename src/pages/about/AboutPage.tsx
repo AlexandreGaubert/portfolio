@@ -2,11 +2,7 @@ import React from 'react';
 import Title from './components/title/Title';
 import './AboutPage.scss';
 
-interface Props {
-  sectionId: number;
-}
-
-export default function AboutPage(props: Props) {
+export default function AboutPage() {
   function handleCVDownload() {
     const win = window.open('cv.pdf');
 
@@ -14,7 +10,7 @@ export default function AboutPage(props: Props) {
   }
 
   return (
-    <div className="page" id="about-page" data-sectionid={props.sectionId}>
+    <div id="about-page">
       <Title />
       <div onClick={handleCVDownload} id="cv-download-btn">
         <span id="text">Télécharger mon CV</span>

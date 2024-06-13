@@ -9,10 +9,6 @@ import './Competences.scss';
 import SkillComponent from './components/Skill/Skill';
 import { Skill } from './models';
 
-interface Props {
-  sectionId: number;
-}
-
 const skills: Skill[] = [
   {
     top: 20,
@@ -64,9 +60,9 @@ const skills: Skill[] = [
   },
 ];
 
-export default function CompetencesPage(props: Props) {
+export default function CompetencesPage() {
   return (
-    <div className="page" id="competences-page" data-sectionid={props.sectionId}>
+    <div id="competences-page">
       <img
         src={profilePic}
         id="main-circle"

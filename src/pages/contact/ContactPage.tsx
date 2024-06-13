@@ -20,10 +20,6 @@ interface FormValues {
   duration: string;
 }
 
-interface Props {
-  sectionId: number;
-}
-
 const durations = [
   'Une semaine',
   'De 1 à 3 mois',
@@ -38,7 +34,7 @@ function formatUTCDate(dateString: string) {
   return `${date.getUTCDate()}/${date.getUTCMonth()}/${date.getUTCFullYear()}`;
 }
 
-export default function ContactPage(props: Props) {
+export default function ContactPage() {
   const [loading, setLoading] = useState<boolean>(false);
   const [sendSuccess, setSendSuccess] = useState<boolean>(false);
   const [sendError, setSendError] = useState<boolean>(false);
@@ -71,7 +67,7 @@ export default function ContactPage(props: Props) {
   }
 
   return (
-    <div className="page" id="contact-page" data-sectionid={props.sectionId}>
+    <div id="contact-page">
       <div id="contact-form">
         <TextInput
           name="name"

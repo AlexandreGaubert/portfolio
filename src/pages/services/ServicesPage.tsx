@@ -44,7 +44,6 @@ Je suis aussi disponible pour du développement ponctuel sur des missions très 
 ];
 
 interface Props {
-  sectionId: number;
   gotToContact: () => void;
 }
 
@@ -61,7 +60,7 @@ export default function ServicesPage(props: Props) {
   }
 
   return (
-    <div className="page" id="services-page" data-sectionid={props.sectionId}>
+    <div id="services-page">
       <div id="services-page-title">Mes services</div>
       <div id="services-container">
         <div className="prev-next-btn" onClick={handlePreviousFace} />
