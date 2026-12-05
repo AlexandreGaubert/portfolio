@@ -1,9 +1,0 @@
-$colors: (
-  primary: #2d9cdb,
-  text: #f1faee,
-  secondary: #eb5c68,
-  bgColor: #f1faee,
-);
-@function color($colorName) {
-  @return map-get($colors, $colorName);
-}

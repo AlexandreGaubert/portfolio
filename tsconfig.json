@@ -4,14 +4,16 @@
     "target": "ESNext",
     "types": ["vite/client"],
     "allowJs": true,
-    "esModuleInterop": false,
+    "esModuleInterop": true,
     "isolatedModules": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
     "jsx": "react-jsx",
     "strict": true,
     "noImplicitAny": true,
-    "module": "esnext"
+    "module": "esnext",
+    "skipLibCheck": true,
+    "resolveJsonModule": true
   },
-  "include": ["src"]
+  "include": ["src", "vite.config.ts"]
 }

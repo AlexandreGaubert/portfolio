@@ -1,0 +1,132 @@
+/* ─────────────────────────────────────────────────────────────
+   Alexandre Gaubert · v3 — Quiet, content-first
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* Palette: warm off-white, near-black, dusty slate accent */
+  --bg: #f6f3ec;
+  --bg-2: #efebe1;
+  --rule: #d6cfbe;
+  --rule-soft: #e4ddca;
+
+  --ink: #1d1b18;
+  --ink-2: #2c2925;
+  --ink-mute: #7e786d;
+  --ink-faint: #a39d8f;
+
+  --accent: #2b3a4e;       /* slate navy — calm, not trendy */
+  --accent-soft: #5b6c80;
+  --accent-mute: #c8d0db;
+
+  /* One serif. Used everywhere except small mono details. */
+  --font:
+    'Spectral', 'Iowan Old Style', 'Sitka Text', Cambria, 'PT Serif',
+    Georgia, ui-serif, serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Monaco, monospace;
+
+  --t-mini: 0.6875rem;
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-base: 1.0625rem; /* 17 */
+  --t-md: 1.1875rem;   /* 19 — body */
+  --t-lg: 1.5rem;
+  --t-xl: 2rem;
+  --t-2xl: 2.75rem;
+  --t-3xl: 3.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Optional dark mode — flip the palette */
+  :root {
+    --bg: #1a1816;
+    --bg-2: #221f1c;
+    --rule: #34302a;
+    --rule-soft: #2a2724;
+
+    --ink: #ece6d6;
+    --ink-2: #d8d2c2;
+    --ink-mute: #8a8377;
+    --ink-faint: #5d5950;
+
+    --accent: #98b1cf;
+    --accent-soft: #6f8aab;
+    --accent-mute: #2c3a4d;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--t-md);
+  line-height: 1.65;
+  min-height: 100vh;
+  font-feature-settings: 'kern', 'liga', 'onum';
+  font-variant-numeric: oldstyle-nums;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Mono and small caps utilities */
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.caps {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: var(--t-mini);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--rule); border: 2px solid var(--bg); border-radius: 999px; }
